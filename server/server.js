@@ -25,6 +25,20 @@ const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
+// Initialize database connection lazily on first request (for serverless/Vercel)
+let initialized = false;
+app.use(async (req, res, next) => {
+  if (!initialized) {
+    try {
+      await initDatabase();
+      initialized = true;
+    } catch (e) {
+      console.error('[DB Init Error]', e);
+    }
+  }
+  next();
+});
+
 // Request logging
 app.use((req, res, next) => {
   console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
@@ -66,4 +80,9 @@ async function startServer() {
   }
 }
 
-startServer();
+// Only start standalone listener outside Vercel (Vercel imports the default export)
+if (!process.env.VERCEL) {
+  startServer();
+}
+
+export default app;
