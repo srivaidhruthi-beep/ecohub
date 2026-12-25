@@ -83,9 +83,9 @@ export async function chatWithGemini(userMessage, conversationHistory = [], user
 
   if (apiKey && apiKey.trim() !== '') {
     // Use lightest model first for maximum free-tier quota
-    const modelsToTry = ['gemini-2.0-flash-lite', 'gemini-2.0-flash'];
+    const modelsToTry = ['gemini-flash-lite-latest', 'gemini-2.5-flash'];
     let quotaExhausted = false;
-    
+
     console.log(`[AI Chat] Using API key starting with: ${apiKey.substring(0, 6)}...`);
 
     for (const modelName of modelsToTry) {
@@ -267,7 +267,7 @@ Do not include markdown code block markers or extra conversational text outside 
 `;
 
   if (apiKey && apiKey.trim() !== '') {
-    const modelsToTry = ['gemini-2.0-flash-lite', 'gemini-2.0-flash'];
+    const modelsToTry = ['gemini-flash-lite-latest', 'gemini-2.5-flash'];
     for (const modelName of modelsToTry) {
       try {
         const genAI = new GoogleGenerativeAI(apiKey);
